@@ -1,0 +1,5 @@
+# barberzevenaar.nl doorsturen naar het hoofddomein
+https://barberzevenaar.nl/*      https://barbershopmillionhair.nl/:splat  301!
+https://www.barberzevenaar.nl/*  https://barbershopmillionhair.nl/:splat  301!
+http://barberzevenaar.nl/*       https://barbershopmillionhair.nl/:splat  301!
+http://www.barberzevenaar.nl/*   https://barbershopmillionhair.nl/:splat  301!
