@@ -1,0 +1,4 @@
+# Netlify wordt alleen nog gebruikt om barberzevenaar.nl door te sturen.
+# De site zelf draait op GitHub Pages. Daarom slaat Netlify nieuwe builds over (exit 0 = overslaan).
+[build]
+  ignore = "exit 0"
