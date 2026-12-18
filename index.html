@@ -4,6 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Barbershop Million Hair · Barber Zevenaar</title>
+<link rel="alternate" hreflang="nl" href="https://barbershopmillionhair.nl/">
+<link rel="alternate" hreflang="pl" href="https://barbershopmillionhair.nl/pl/">
+<link rel="alternate" hreflang="en" href="https://barbershopmillionhair.nl/en/">
+<link rel="alternate" hreflang="x-default" href="https://barbershopmillionhair.nl/">
 <link rel="canonical" href="https://barbershopmillionhair.nl/">
 <meta property="og:title" content="Barbershop Million Hair · Barber Zevenaar">
 <meta property="og:url" content="https://barbershopmillionhair.nl/">
@@ -232,6 +236,16 @@ footer .container{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:spac
 .reveal{opacity:1}
 .reveal.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+
+/* ---------- TAALKEUZE ---------- */
+.lang{display:flex;gap:2px;align-items:center;order:3;margin-left:22px}
+.burger{order:4}
+.lang a{display:flex;align-items:center;gap:5px;font-size:12px;font-weight:700;letter-spacing:.05em;color:var(--muted);text-decoration:none;padding:6px 7px;border-radius:6px;transition:color .2s,background .2s}
+.lang a:hover{color:var(--ink)}
+.lang a[aria-current]{color:var(--ink);background:rgba(255,255,255,.1)}
+.lang svg{width:16px;height:11px;border-radius:2px;flex:none}
+@media (max-width:1060px){.menu{gap:20px}.lang{margin-left:14px}.lang b{display:none}}
+@media (max-width:820px){.lang{margin-left:auto;margin-right:4px}.lang a{padding:8px 6px}.lang svg{width:20px;height:14px}}
 </style>
 </head>
 <body>
@@ -240,6 +254,11 @@ footer .container{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:spac
 <nav class="nav" id="nav">
   <div class="container">
     <a href="#top" class="logo"><img src="images/logo-160.png" alt="Logo Million Hair" width="40" height="40"><span>Million Hair</span></a>
+    <div class="lang" aria-label="Taal · Język · Language">
+      <a href="./" hreflang="nl" lang="nl" aria-current="page"><svg viewBox="0 0 9 6" aria-hidden="true"><path fill="#AE1C28" d="M0 0h9v2H0z"/><path fill="#fff" d="M0 2h9v2H0z"/><path fill="#21468B" d="M0 4h9v2H0z"/></svg><b>NL</b></a>
+      <a href="pl/" hreflang="pl" lang="pl"><svg viewBox="0 0 8 5" aria-hidden="true"><path fill="#fff" d="M0 0h8v2.5H0z"/><path fill="#DC143C" d="M0 2.5h8V5H0z"/></svg><b>PL</b></a>
+      <a href="en/" hreflang="en" lang="en"><svg viewBox="0 0 60 30" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="#012169" d="M0 0h60v30H0z"/><path d="M0 0l60 30M60 0L0 30" stroke="#fff" stroke-width="6"/><path d="M0 0l60 30M60 0L0 30" stroke="#C8102E" stroke-width="3"/><path d="M30 0v30M0 15h60" stroke="#fff" stroke-width="10"/><path d="M30 0v30M0 15h60" stroke="#C8102E" stroke-width="6"/></svg><b>EN</b></a>
+    </div>
     <button class="burger" id="burger" aria-label="Menu" aria-expanded="false">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
     </button>
