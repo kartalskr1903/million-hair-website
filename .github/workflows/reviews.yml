@@ -1,0 +1,32 @@
+name: Reviews bijwerken
+
+on:
+  schedule:
+    - cron: "17 5 * * *"   # elke dag rond 06:17 (NL-tijd, winter)
+  workflow_dispatch: {}     # handmatig starten via het tabblad Actions
+
+permissions:
+  contents: write
+
+concurrency:
+  group: reviews
+  cancel-in-progress: true
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Score ophalen van Knipklok
+        run: python3 _tools/update_reviews.py
+      - name: Opslaan als er iets veranderd is
+        run: |
+          if git diff --quiet; then echo "Geen wijziging"; exit 0; fi
+          git config user.name "review-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "Reviews bijgewerkt vanaf Knipklok"
+          git push
